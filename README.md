@@ -1,114 +1,106 @@
 # Agent Toolkit for Windows
 
-A toolkit for AI-assisted application development and design. It brings together agent skills, hooks, configuration, and tool references for writing code, designing interfaces, creating animations, reviewing work, and preparing documents and visual assets.
+A catalog of agent skills, MCP servers and hooks for AI-assisted app development and design, with one installer that puts them where each coding agent looks for them:
 
-The goal is to make a reusable development environment easier to set up on another Windows PC, with configuration installed at the **user level**.
+- **Global** (default): every agent installed on this PC gets the same skills and MCP servers.
+- **Per project** (`--project`): only the skills and servers a project needs, written into the project so the team gets them from git.
 
-Curated for use with **Codex, Claude Code, Google Antigravity, and TasteCode**. Third-party work, product names, and licenses belong to their respective creators. See [Credits](CREDITS.md) for attribution and [Tools](TOOLS.md) for official sources and installation links.
+Supported agents: Claude Code, Codex, Google Antigravity, Gemini CLI, Cursor, GitHub Copilot and OpenCode. Agents that are not installed are skipped.
 
-> **Language:** This toolkit was originally assembled in Indonesian. Some bundled rules, workflow notes, and supporting documentation are in Indonesian. This README provides the English setup guide. Upstream skills and license texts retain their original language.
+> **Coordination and core rules live in [agent-collab](https://github.com/exiaz/agent-collab).** Install it first: it provides the delegation guard, the shared instruction blocks, and the core skills `karpathy-guidelines`, `asd-ste100`, `awesome-design-md` and `shared-conversation-history`. This toolkit does not copy them, so the two installers never overwrite each other.
 
-## What you can use it for
+## Requirements
 
-| Area | Examples |
+- Windows, [Python 3.12+](https://www.python.org/downloads/windows/), [Git](https://gitforwindows.org/).
+- [Node.js 22.20+](https://nodejs.org/en/download) for the external installers (`npx`).
+- The agent applications you use. Links are in [TOOLS.md](TOOLS.md).
+
+## Quick start (global)
+
+Quit Claude, Codex, Antigravity and Cursor first: they rewrite their config files while running.
+
+```powershell
+gh repo clone exiaz/agent-toolkit-windows "$env:USERPROFILE\agent-toolkit-windows"
+cd "$env:USERPROFILE\agent-toolkit-windows"
+python install.py --dry-run      # read the plan
+python install.py --external     # install, and run the caveman / ponytail / impeccable installers
+```
+
+Then open each agent, review new hooks with its native permission controls (Codex: `/hooks`), and sign in to the services you need. Credentials are never stored by the toolkit: set secrets such as `FIGMA_ACCESS_TOKEN` as user environment variables.
+
+## Per project
+
+```powershell
+python install.py --project D:\code\my-app --skills hallmark,design-taste-frontend,caveman --mcp figma-console,iconmcp --dry-run
+python install.py --project D:\code\my-app --skills hallmark,design-taste-frontend,caveman --mcp figma-console,iconmcp --external
+```
+
+The project gets real copies (no links), ready to commit:
+
+| What | Files in the project |
 |---|---|
-| Application development | Understand a codebase, plan features, write code, debug, and review changes |
-| UI/UX design | Work on layouts, typography, color, components, and responsive interfaces |
-| Animation and interaction | Design motion and microinteractions, and review animation performance |
-| Agent collaboration | Delegate tasks explicitly and coordinate file changes |
-| Documents and visual content | Connect tools for documents, spreadsheets, presentations, images, and design assets |
+| Skills | `.agents/skills/<name>` (Codex, Antigravity, Gemini CLI, Cursor, Copilot, OpenCode) and `.claude/skills/<name>` (Claude Code) |
+| MCP servers | `.mcp.json` (Claude Code), `.codex/config.toml` (Codex, trusted projects only), `.agents/mcp_config.json` (Antigravity) |
 
-Choose the skills and integrations that fit your work. Install provider applications, plugins, and account connectors through their original providers.
+Hooks and user settings are never changed in project mode.
 
-## Getting started
+## Where global installs go
 
-### 1. Install the prerequisites
+| Agent | Skills | MCP config | Hooks |
+|---|---|---|---|
+| Codex | `~/.agents/skills` (read natively) | `~/.codex/config.toml` | `~/.codex/hooks.json` |
+| Gemini CLI | `~/.agents/skills` (read natively) | — | — |
+| Claude Code | junction in `~/.claude/skills` | `~/.claude.json` | `~/.claude/settings.json` |
+| Antigravity | junction in `~/.gemini/config/skills` | `~/.gemini/config/mcp_config.json` | — |
+| Cursor / Copilot / OpenCode | junction in `~/.cursor/skills`, `~/.copilot/skills`, `~/.config/opencode/skills` | — | — |
 
-- Windows with [Python 3.11+](https://www.python.org/downloads/windows/) and [Node.js 24+](https://nodejs.org/en/download).
-- [Git](https://gitforwindows.org/) and [GitHub CLI](https://cli.github.com/).
-- The agent applications you want to use. Links are listed in [TOOLS.md](TOOLS.md).
+Each skill has one copy in `~/.agents/skills`; the other agents get a directory junction to it (junctions need no admin rights or Developer Mode). A real folder that already exists is left alone and reported.
 
-Close agent applications and desktop harnesses normally before installing configuration. Follow GitHub CLI authentication prompts if your setup requires them.
+## Catalog
 
-### 2. Run one command
-
-In PowerShell, use a new destination folder:
-
-```powershell
-gh repo clone exiaz/agent-toolkit-windows "$env:USERPROFILE\agent-toolkit-windows"; if ($LASTEXITCODE -eq 0) { python "$env:USERPROFILE\agent-toolkit-windows\install.py" }
-```
-
-The installer adapts paths to your user profile, verifies file integrity, and creates backups before changing configuration. Install provider applications and system dependencies separately using their official installation guides.
-
-### 3. Connect the services you use
-
-Open your agent application, review hooks using its native permission controls, and sign in or connect the services you need. The installer lists MCP configurations that require additional executables so you can install those dependencies first.
-
-Credentials, API keys, OAuth tokens, conversation history, and session databases are not included in the package.
-
-## Repository contents
-
-| File | Purpose |
+| Kind | Items |
 |---|---|
-| [Install.ps1](Install.ps1) / [install.py](install.py) | User-level configuration installer |
-| [payload.zip](payload.zip) | Skills, hooks, agent definitions, collaboration runtime, and supporting files |
-| [manifest.json](manifest.json) | File inventory, SHA-256 hashes, and plugin and connector inventory |
-| [TOOLS.md](TOOLS.md) | Tool catalog and official links |
-| [CREDITS.md](CREDITS.md) | Original creators, sources, attribution, and third-party licenses |
-| [third-party-licenses/](third-party-licenses/) | Copies of upstream license texts and notices |
-| [VERIFICATION.md](VERIFICATION.md) | Package checks and verification commands |
+| Skills (bundled) | animate, animation-performance, animation-vocabulary, find-animation-opportunities, improve-animations, remove-animations, review-animations, emil-design-eng, mobile-native, design-taste-frontend, hallmark, find-skills, codebase-memory, reverse-engineer-anything, modern-ui-ux, semantic-compressor, humanizer |
+| From their official installers | caveman, ponytail (Claude/Codex plugins with hooks; `npx skills` for the other agents), impeccable (`npx impeccable install`, includes its design hook and agents) |
+| MCP servers | codebase-memory-mcp, figma-console, rea, iconmcp |
+| Hooks | Codebase Memory context hooks for Claude Code and Codex |
 
-Collaboration supports explicit delegation between Codex and Claude. Startup hooks do not launch workers. Antigravity uses its own hook schema; this package does not enable inbound delegation to Antigravity. TasteCode runs native agent providers with its own session management and permission controls.
+`python install.py --list` shows the catalog and the agents detected on this PC. The full list with sources and licenses is in [toolkit.json](toolkit.json) and [CREDITS.md](CREDITS.md).
 
-## Design reference library
+An MCP server whose program is not installed is skipped with a note that links to its install page. Run the installer again after you install it.
 
-The package includes [VoltAgent Awesome DESIGN.md](https://github.com/voltagent/awesome-design-md): **84 design-system references**, with a skill that reads relevant references on demand. The collection is pinned to commit `fcc70284932276d085f01ef9f83edde90b1258cb` and retains VoltAgent's MIT license.
+## Options
 
-Example prompts:
+| Option | Effect |
+|---|---|
+| `--dry-run` | Show files, links and commands; change nothing |
+| `--project PATH` | Install into a project instead of user scope |
+| `--skills a,b` / `--mcp x,y` | Select items (`all` or `none` also work). Global default: all. Project default: none |
+| `--update` | Replace toolkit files that differ from the catalog. Without it, a changed file stops the install |
+| `--external` | Run the official install commands for caveman, ponytail and impeccable. Without it, they are printed |
+| `--list` | Show catalog items and detected agents |
 
-> Use $awesome-design-md to suggest a design reference for this interface.
+`Install.ps1` passes the same options to `install.py`.
 
-> Use $awesome-design-md with the Linear reference and adapt it to my existing project rules.
+## Safety
 
-The shared skill is installed at `%USERPROFILE%\.agents\skills\awesome-design-md`. Claude also receives a native skill entry; Codex and Antigravity can use the shared skills root. Other agents supporting Agent Skills can load the same `SKILL.md`; otherwise, provide its path explicitly. The guide does not automatically overwrite a project's `DESIGN.md` or launch a worker.
+- Dry run first; a backup and a receipt are written to `~/.agent-toolkit/backups/<time>` before any change.
+- Existing settings, hooks and MCP servers are kept. A server that is already configured, even under another name, is not added twice.
+- Paths are checked to stay inside the target folder.
+- No tokens, API keys, sessions or personal paths are in this repository; `sync.py` refuses to export them.
 
-## Installation options
+## Updating the catalog (maintainers)
 
-**Preview the plan without changing files:**
-
-```powershell
-python "$env:USERPROFILE\agent-toolkit-windows\install.py" --dry-run
-```
-
-**Copy skills manually:**
-
-```powershell
-Expand-Archive .\payload.zip .\payload
-Get-ChildItem .\payload\user\.agents\skills -Directory
-```
-
-Copy the complete skill folder, including its references, scripts, assets, and licenses. Include [Credits](CREDITS.md) and the relevant licenses when redistributing components. Use the installer for files containing `@@HOME@@` or `@@SHORT_RUNTIME@@` so paths are adapted correctly.
-
-## Configuration and backups
-
-The installer preserves existing destination rules and rejects conflicting files or configuration so you can review the differences. Reinstalling the same configuration does not duplicate hooks. Native permissions, sandbox settings, hook trust, authentication, and Git branches remain under your control.
-
-Backups and receipts are stored in `%USERPROFILE%\.agent-toolkit\backups\TIMESTAMP`. Each receipt records paths, before/after hashes, and the location of original copies. Before restoring a file, close the agents normally and compare its current hash with `after_sha256`. Restore a copy only after checking for newer changes you want to keep. If installation is interrupted, use the receipt to review which files were changed.
-
-Coordination depends on active hooks. Manual edits and tools that bypass hooks remain outside that coordination.
-
-## Verification and updates
-
-Run the checks from the repository folder:
+The catalog is exported from a working setup, so updates are one command plus a review:
 
 ```powershell
+python sync.py              # copy the skills and hooks listed in toolkit.json from this PC into catalog/
 python -m unittest -v test_install.py
+git diff --stat
 ```
 
-When updating the package, include only general-purpose configuration and skills intended for sharing. Preserve upstream licenses and verify payload hashes before distributing a new version.
+To add or remove a skill or server, edit `toolkit.json` first. Bundle a third-party skill only when its license allows it, and add the license to `third-party-licenses/` and `CREDITS.md`.
 
 ## Credits
 
-Thanks to the creators and contributors behind this environment, including OpenAI, Anthropic, Google, Leon Lin, Emil Kowalski, Paul Bakaus, Dominik Martin, Hallmark contributors, Vercel, DeusData, morluto, DietrichGebert, and the contributors to the referenced projects.
-
-This is a community-curated toolkit, not an official distribution or an affiliation with those providers. Sources and component terms are listed in [CREDITS.md](CREDITS.md).
+Third-party skills keep their authors and licenses. See [CREDITS.md](CREDITS.md) and [third-party-licenses/](third-party-licenses/). Product names belong to their owners.

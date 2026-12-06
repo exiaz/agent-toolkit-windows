@@ -6,19 +6,24 @@ Agent Toolkit for Windows dikurasi di [exiaz/agent-toolkit-windows](https://gith
 
 | Komponen | Pembuat / proyek asal | Lisensi dan sumber |
 |---|---|---|
-| Awesome DESIGN.md dan koleksi referensi desain | VoltAgent dan kontributor | [Source](https://github.com/voltagent/awesome-design-md), [MIT](third-party-licenses/VoltAgent--awesome-design-md.txt) |
-| Skills desain, animasi, interaksi, dan Swift | Emil Kowalski dan kontributor | [Source](https://github.com/emilkowalski/skills), [MIT](third-party-licenses/emilkowalski--skills.txt) |
+| Skills animasi, interaksi, `emil-design-eng`, `mobile-native` | Emil Kowalski dan kontributor | [Source](https://github.com/emilkowalski/skills), [MIT](third-party-licenses/emilkowalski--skills.txt) |
 | Taste Skill / `design-taste-frontend` | Leon Lin (`Leonxlnx`) dan kontributor | [Source](https://github.com/Leonxlnx/taste-skill), [MIT](third-party-licenses/Leonxlnx--taste-skill.txt) |
-| Impeccable, referensi desain, dan binary pemeriksa skill | Paul Bakaus dan kontributor | [Source](https://github.com/pbakaus/impeccable), [Apache-2.0](third-party-licenses/pbakaus--impeccable.txt), [notices](third-party-licenses/pbakaus--impeccable--NOTICE.md) |
-| Referensi platform yang diadaptasi oleh Impeccable | ehmo / platform-design-skills | [Source](https://github.com/ehmo/platform-design-skills), [MIT](third-party-licenses/ehmo--platform-design-skills.txt) |
 | Hallmark | Hallmark contributors / Nutlope | [Source](https://github.com/Nutlope/hallmark), [MIT](third-party-licenses/Nutlope--hallmark.txt) |
-| Hue | Dominik Martin (`dominikmartn`) dan kontributor | [Source](https://github.com/dominikmartn/hue), [MIT](third-party-licenses/dominikmartn--hue.txt) |
 | Skills / `find-skills` | Vercel dan kontributor | [Source](https://github.com/vercel-labs/skills), [MIT](third-party-licenses/vercel-labs--skills.txt) |
-| Skills dan definisi agent Codebase Memory | DeusData dan kontributor | [Source](https://github.com/DeusData/codebase-memory-mcp), [MIT](third-party-licenses/DeusData--codebase-memory-mcp.txt) |
+| Skill dan definisi agent Codebase Memory | DeusData dan kontributor | [Source](https://github.com/DeusData/codebase-memory-mcp), [MIT](third-party-licenses/DeusData--codebase-memory-mcp.txt) |
 | Skill Reverse Engineer Anything | morluto / REA contributors | [Source](https://github.com/morluto/rea), [MIT](third-party-licenses/morluto--rea.txt) |
-| Skills Ponytail | DietrichGebert dan kontributor | [Source](https://github.com/DietrichGebert/ponytail), [MIT](third-party-licenses/DietrichGebert--ponytail.txt) |
+| `humanizer` | Gabungan tiga skill MIT (blader, apissaj, adhiprib) | Lisensi masing-masing di `catalog/skills/humanizer/LICENSES/` |
 
-Skills kustom, aturan umum, pembaca riwayat lokal, dan coordinator merupakan bagian dari lingkungan kerja yang dikurasi untuk toolkit ini. Referensi yang dikutip di dalamnya tetap menjadi atribusi sumber masing-masing. Penyesuaian path dan pengemasan tidak mengubah kepemilikan karya asal.
+## Dipasang dari sumber resminya (tidak disalin)
+
+| Komponen | Sumber | Lisensi |
+|---|---|---|
+| Caveman | [JuliusBrussee/caveman](https://github.com/JuliusBrussee/caveman) | Apache-2.0 |
+| Ponytail | [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) | MIT |
+| Impeccable | [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | Apache-2.0 |
+| Skill inti (`karpathy-guidelines`, `asd-ste100`, `awesome-design-md`, `shared-conversation-history`) | [exiaz/agent-collab](https://github.com/exiaz/agent-collab) | Lihat `THIRD_PARTY_NOTICES.md` di repo tersebut |
+
+Skills kustom (`modern-ui-ux`, `semantic-compressor`) merupakan bagian dari lingkungan kerja yang dikurasi untuk toolkit ini. Referensi yang dikutip di dalamnya tetap menjadi atribusi sumber masing-masing. Penyesuaian path dan pengemasan tidak mengubah kepemilikan karya asal.
 
 ## Aplikasi, plugin, dan layanan yang dirujuk
 
@@ -27,8 +32,7 @@ Skills kustom, aturan umum, pembaca riwayat lokal, dan coordinator merupakan bag
 | Codex Desktop dan CLI | [OpenAI](https://developers.openai.com/codex/) |
 | Claude Code | [Anthropic](https://code.claude.com/docs/en/overview) |
 | Antigravity | [Google](https://antigravity.google/) |
-| TasteCode | [Leonxlnx/tastecode dan kontributor](https://github.com/Leonxlnx/tastecode) |
-| Codex plugin for Claude Code | [OpenAI](https://github.com/openai/codex-plugin-cc), [Apache-2.0](third-party-licenses/openai--codex-plugin-cc.txt), [NOTICE](third-party-licenses/openai--codex-plugin-cc--NOTICE.txt) |
+| Codex plugin for Claude Code | [OpenAI](https://github.com/openai/codex-plugin-cc) |
 | Andrej Karpathy Skills | [forrestchang/andrej-karpathy-skills](https://github.com/forrestchang/andrej-karpathy-skills); ikuti ketentuan upstream |
 | Figma Console MCP | [southleft/figma-console-mcp dan kontributor](https://github.com/southleft/figma-console-mcp) |
 
@@ -38,9 +42,9 @@ Aplikasi penyedia dan layanan cloud dirujuk untuk pemasangan melalui sumber resm
 
 ## Lisensi dan pembagian ulang
 
-- Teks lisensi dan notices upstream tersedia di [third-party-licenses/](third-party-licenses/). Copyright notices dan atribusi yang sudah ada dalam payload dipertahankan.
+- Teks lisensi dan notices upstream tersedia di [third-party-licenses/](third-party-licenses/). Copyright notices dan atribusi di dalam `catalog/` dipertahankan.
 - Pertahankan lisensi, notices, serta kredit terkait ketika menyalin atau membagikan komponen pihak ketiga. Untuk skill yang memiliki aset dan referensi, sertakan berkas pendukungnya.
 - Lisensi sebuah proyek tidak otomatis berlaku untuk seluruh toolkit atau layanan yang dirujuk. Plugin, connector, font, gambar, dan aset tambahan mengikuti ketentuan pemilik masing-masing.
-- Salinan lisensi dilengkapi dari upstream pada 9 November 2026. Rujuk sumber asli ketika memperbarui versi atau mendistribusikan ulang komponen.
+- Salinan lisensi dilengkapi dari upstream pada 9 November 2026; daftar diperbarui 6 Desember 2026. Rujuk sumber asli ketika memperbarui versi atau mendistribusikan ulang komponen.
 
 Daftar tools dan tautan pemasangan tersedia di [TOOLS.md](https://github.com/exiaz/agent-toolkit-windows/blob/main/TOOLS.md).

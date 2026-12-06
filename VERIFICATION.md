@@ -1,32 +1,24 @@
 # Verifikasi paket
 
-Pemeriksaan pada 9 November 2026 mencakup installer, arsip distribusi, dan runtime koordinasi umum pada fixture Windows.
+Pemeriksaan pada 6 Desember 2026 untuk format katalog 2 (folder `catalog/` + `toolkit.json`, menggantikan `payload.zip`).
 
 | Pemeriksaan | Hasil |
 |---|---|
-| Suite installer dan distribusi | PASSED: 10/10 tes, 43.387 detik |
-| Runtime koordinasi global | PASSED: tes Node dijalankan oleh suite installer, exit 0 |
-| Payload umum | PASSED: seluruh berkas dan konfigurasi memakai scope pengguna |
-| Pemindaian privasi distribusi | PASSED: dokumen, manifest, dan isi teks arsip diperiksa |
-| Integritas payload | PASSED: 1216 berkas cocok dengan SHA-256 manifest |
-| Backup, relokasi profil, dan instalasi ulang | PASSED: konfigurasi tujuan dipertahankan, instalasi kedua tanpa perubahan |
-| Konflik file, hooks, dan path traversal | PASSED: perubahan berbeda dan path keluar target ditolak |
-| Koleksi Awesome DESIGN.md | PASSED: 84 referensi, integritas upstream, salinan skill Claude, dan lisensi VoltAgent |
-| Credits dan notices | PASSED: atribusi dan lisensi disertakan dalam arsip |
-
-## Arsip distribusi
-
-- Berkas: `payload.zip`
-- Isi: 1216 berkas
-- Ukuran: 34,897,074 bytes
-- SHA-256: `7376fd84ea1867c5865a53c1b1e423547f23ae26d2bce4160bb9ebdc605218cb`
+| Suite installer (`test_install.py`) | PASSED: 12/12 tes |
+| Template path home (`/`, `\`, `\`) bolak-balik tepat | PASSED |
+| Pemindaian secret dan path pribadi pada seluruh `catalog/` | PASSED |
+| Instalasi global: skill + junction per agent, idempoten | PASSED (home sementara) |
+| Konflik file berubah ditolak tanpa `--update` | PASSED |
+| MCP: format Claude/Codex/Antigravity, tidak menduplikasi server dengan nama lain | PASSED |
+| Hooks digabung tanpa duplikasi; pengaturan pengguna dipertahankan | PASSED |
+| Mode `--project`: salinan nyata, `.mcp.json`, `.codex/config.toml`, `.agents/mcp_config.json` | PASSED |
+| Dry run global pada PC pemelihara | PASSED: tanpa konflik |
 
 ## Menjalankan pemeriksaan
 
 ```powershell
 python -m unittest -v test_install.py
+python install.py --dry-run
 ```
 
-Tes memakai profil dan berkas sementara. Hasil di atas menjelaskan cakupan pemeriksaan paket, bukan sertifikasi dari penyedia aplikasi atau layanan. Setelah pemasangan, tinjau izin hooks native dan sambungkan akun layanan yang diperlukan.
-
-Lihat [README.md](README.md) untuk pemasangan dan [CREDITS.md](CREDITS.md) untuk atribusi.
+Tes memakai profil dan folder sementara. Hasil ini bukan sertifikasi dari penyedia aplikasi. Setelah pemasangan, tinjau izin hooks native (Codex: `/hooks`) dan sambungkan akun layanan yang diperlukan.

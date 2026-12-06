@@ -1,0 +1,103 @@
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "hooks": [
+          {
+            "args": [
+              "hook-augment"
+            ],
+            "command": "@@HOME@@/AppData/Local/Programs/codebase-memory-mcp/codebase-memory-mcp.exe",
+            "timeout": 15,
+            "type": "command"
+          }
+        ],
+        "matcher": "Read"
+      }
+    ],
+    "PreToolUse": [
+      {
+        "hooks": [
+          {
+            "args": [
+              "hook-augment"
+            ],
+            "command": "@@HOME@@/AppData/Local/Programs/codebase-memory-mcp/codebase-memory-mcp.exe",
+            "timeout": 15,
+            "type": "command"
+          }
+        ],
+        "matcher": "Grep|Glob|Bash"
+      }
+    ],
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "args": [
+              "hook-augment"
+            ],
+            "command": "@@HOME@@/AppData/Local/Programs/codebase-memory-mcp/codebase-memory-mcp.exe",
+            "timeout": 15,
+            "type": "command"
+          }
+        ],
+        "matcher": "startup"
+      },
+      {
+        "hooks": [
+          {
+            "args": [
+              "hook-augment"
+            ],
+            "command": "@@HOME@@/AppData/Local/Programs/codebase-memory-mcp/codebase-memory-mcp.exe",
+            "timeout": 15,
+            "type": "command"
+          }
+        ],
+        "matcher": "resume"
+      },
+      {
+        "hooks": [
+          {
+            "args": [
+              "hook-augment"
+            ],
+            "command": "@@HOME@@/AppData/Local/Programs/codebase-memory-mcp/codebase-memory-mcp.exe",
+            "timeout": 15,
+            "type": "command"
+          }
+        ],
+        "matcher": "clear"
+      },
+      {
+        "hooks": [
+          {
+            "args": [
+              "hook-augment"
+            ],
+            "command": "@@HOME@@/AppData/Local/Programs/codebase-memory-mcp/codebase-memory-mcp.exe",
+            "timeout": 15,
+            "type": "command"
+          }
+        ],
+        "matcher": "compact"
+      }
+    ],
+    "SubagentStart": [
+      {
+        "hooks": [
+          {
+            "args": [
+              "hook-augment"
+            ],
+            "command": "@@HOME@@/AppData/Local/Programs/codebase-memory-mcp/codebase-memory-mcp.exe",
+            "timeout": 15,
+            "type": "command"
+          }
+        ],
+        "matcher": "*"
+      }
+    ]
+  }
+}

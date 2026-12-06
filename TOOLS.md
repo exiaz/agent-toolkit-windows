@@ -1,6 +1,6 @@
 # Tools untuk pengembangan aplikasi dan desain
 
-Tools berikut digunakan sebagai bagian dari lingkungan kerja toolkit. Pilih sesuai kebutuhan dan ikuti petunjuk penyedia untuk pemasangan, akun, dan izin akses. Inventaris snapshot tersedia di [manifest.json](manifest.json).
+Tools berikut digunakan sebagai bagian dari lingkungan kerja toolkit. Pilih sesuai kebutuhan dan ikuti petunjuk penyedia untuk pemasangan, akun, dan izin akses. Daftar lengkap ada di [toolkit.json](toolkit.json).
 
 ## Agent dan harness
 
@@ -9,7 +9,7 @@ Tools berikut digunakan sebagai bagian dari lingkungan kerja toolkit. Pilih sesu
 | Codex Desktop / CLI | Pengembangan aplikasi, pemahaman codebase, debugging, dan review | [OpenAI Codex](https://developers.openai.com/codex/) |
 | Claude Code | Pengembangan aplikasi, review, UI/UX, dan teks | [Claude Code](https://code.claude.com/docs/en/overview) |
 | Google Antigravity | Lingkungan pengembangan berbasis agent | [Antigravity](https://antigravity.google/) |
-| TasteCode | Workspace desktop untuk provider agent dengan Design Mode | [TasteCode](https://tastecode.dev/), [source](https://github.com/Leonxlnx/tastecode) |
+| Gemini CLI, Cursor, GitHub Copilot, OpenCode | Agent lain yang membaca skill standar `SKILL.md`; installer memasang skill bila agent terdeteksi | [Gemini CLI](https://geminicli.com/), [Cursor](https://cursor.com/), [Copilot](https://docs.github.com/en/copilot), [OpenCode](https://opencode.ai/) |
 
 ## Skills, desain, dan workflow
 
@@ -20,12 +20,13 @@ Tools berikut digunakan sebagai bagian dari lingkungan kerja toolkit. Pilih sesu
 | Taste Skill | Arahan visual dan desain frontend | [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) |
 | Impeccable | Desain, audit, polish, dan aksesibilitas | [pbakaus/impeccable](https://github.com/pbakaus/impeccable), [website](https://impeccable.style/) |
 | Hallmark | Desain halaman dengan arahan visual dan referensi | [Nutlope/hallmark](https://github.com/Nutlope/hallmark) |
-| Hue | Sistem desain berdasarkan referensi | [dominikmartn/hue](https://github.com/dominikmartn/hue) |
 | Skills / find-skills | Penemuan dan pengelolaan skills | [vercel-labs/skills](https://github.com/vercel-labs/skills) |
-| Ponytail | Workflow coding, review, dan audit | [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) |
+| Ponytail | Workflow coding, review, dan audit (dipasang dari sumber resmi) | [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) |
+| Caveman | Jawaban ringkas hemat token (dipasang dari sumber resmi) | [JuliusBrussee/caveman](https://github.com/JuliusBrussee/caveman) |
+| agent-collab | Koordinasi agent, guard, blok instruksi, dan skill inti | [exiaz/agent-collab](https://github.com/exiaz/agent-collab) |
 | Andrej Karpathy Skills | Panduan kerja coding agent dari proyek forrestchang | [forrestchang/andrej-karpathy-skills](https://github.com/forrestchang/andrej-karpathy-skills) |
 
-Skills kustom seperti `modern-ui-ux`, `semantic-compressor`, `shared-conversation-history` tersedia dalam payload. Pertahankan referensi dan atribusi yang tercantum pada masing-masing berkas.
+Skills kustom seperti `modern-ui-ux`, `semantic-compressor`, dan `humanizer` tersedia di `catalog/skills`. Pertahankan referensi dan atribusi yang tercantum pada masing-masing berkas.
 
 ## MCP, plugin, dan connector
 
@@ -34,9 +35,10 @@ Skills kustom seperti `modern-ui-ux`, `semantic-compressor`, `shared-conversatio
 | Codebase Memory MCP | Analisis struktur dan hubungan dalam codebase | [DeusData/codebase-memory-mcp](https://github.com/DeusData/codebase-memory-mcp) |
 | REA | Inspeksi dan analisis aplikasi, binary, serta perilaku runtime | [morluto/rea](https://github.com/morluto/rea) |
 | Figma Console MCP | Menghubungkan agent dengan Figma | [southleft/figma-console-mcp](https://github.com/southleft/figma-console-mcp) |
+| IconMCP | Pencarian dan pengambilan ikon SVG | [iconmcp.com](https://iconmcp.com) |
 | Codex plugin for Claude Code | Integrasi Codex melalui plugin Claude Code | [openai/codex-plugin-cc](https://github.com/openai/codex-plugin-cc) |
 
-Plugin dan connector penyedia dipasang lewat pengelolaan plugin native. Manifest mencakup layanan seperti Google, GitHub, Figma, Adobe, Canva, Spotify, dan tools dokumen/visual lainnya. Hak akses mengikuti akun serta izin pengguna.
+Plugin dan connector penyedia dipasang lewat pengelolaan plugin native. Layanan yang dipakai mencakup seperti Google, GitHub, Figma, Adobe, Canva, Spotify, dan tools dokumen/visual lainnya. Hak akses mengikuti akun serta izin pengguna.
 
 - **Claude Code:** gunakan `claude plugin marketplace add OWNER/REPO`, lalu `claude plugin install NAME@MARKETPLACE --scope user`. [Dokumentasi resmi](https://code.claude.com/docs/en/discover-plugins).
 - **Codex:** gunakan pengelolaan Plugins aplikasi, atau perintah `codex plugin marketplace add` dan `codex plugin add NAME@MARKETPLACE` yang tersedia pada CLI. [Dokumentasi plugin](https://developers.openai.com/plugins/build/plugins).

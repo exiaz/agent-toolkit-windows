@@ -1,0 +1,157 @@
+{
+  "format": 2,
+  "skills": {
+    "animate": {
+      "source": "https://github.com/emilkowalski/skills",
+      "license": "emilkowalski--skills.txt"
+    },
+    "animation-performance": {
+      "source": "https://github.com/emilkowalski/skills",
+      "license": "emilkowalski--skills.txt"
+    },
+    "animation-vocabulary": {
+      "source": "https://github.com/emilkowalski/skills",
+      "license": "emilkowalski--skills.txt"
+    },
+    "find-animation-opportunities": {
+      "source": "https://github.com/emilkowalski/skills",
+      "license": "emilkowalski--skills.txt"
+    },
+    "improve-animations": {
+      "source": "https://github.com/emilkowalski/skills",
+      "license": "emilkowalski--skills.txt"
+    },
+    "remove-animations": {
+      "source": "https://github.com/emilkowalski/skills",
+      "license": "emilkowalski--skills.txt"
+    },
+    "review-animations": {
+      "source": "https://github.com/emilkowalski/skills",
+      "license": "emilkowalski--skills.txt"
+    },
+    "emil-design-eng": {
+      "source": "https://github.com/emilkowalski/skills",
+      "license": "emilkowalski--skills.txt"
+    },
+    "mobile-native": {
+      "source": "https://github.com/emilkowalski/skills",
+      "license": "emilkowalski--skills.txt"
+    },
+    "design-taste-frontend": {
+      "source": "https://github.com/Leonxlnx/taste-skill",
+      "license": "Leonxlnx--taste-skill.txt"
+    },
+    "hallmark": {
+      "source": "https://github.com/Nutlope/hallmark",
+      "license": "Nutlope--hallmark.txt"
+    },
+    "find-skills": {
+      "source": "https://github.com/vercel-labs/skills",
+      "license": "vercel-labs--skills.txt"
+    },
+    "codebase-memory": {
+      "source": "https://github.com/DeusData/codebase-memory-mcp",
+      "license": "DeusData--codebase-memory-mcp.txt"
+    },
+    "reverse-engineer-anything": {
+      "source": "https://github.com/morluto/rea",
+      "license": "morluto--rea.txt"
+    },
+    "modern-ui-ux": {
+      "source": "custom"
+    },
+    "semantic-compressor": {
+      "source": "custom"
+    },
+    "humanizer": {
+      "source": "custom merge of three MIT skills; licenses in the skill's LICENSES folder"
+    }
+  },
+  "claude_agents": [
+    "codebase-memory.md",
+    "codebase-memory-auditor.md",
+    "codebase-memory-scout.md"
+  ],
+  "mcp": {
+    "codebase-memory-mcp": {
+      "command": "@@HOME@@/AppData/Local/Programs/codebase-memory-mcp/codebase-memory-mcp.exe",
+      "env": {
+        "CBM_CACHE_DIR": "@@HOME@@/codebase-memory-cache",
+        "CBM_RUNTIME_DIR": "@@HOME@@/codebase-memory-runtime"
+      },
+      "install": "https://github.com/DeusData/codebase-memory-mcp"
+    },
+    "figma-console": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "figma-console-mcp@latest"
+      ],
+      "env": {
+        "ENABLE_MCP_APPS": "true"
+      },
+      "secrets": [
+        "FIGMA_ACCESS_TOKEN"
+      ],
+      "install": "https://github.com/southleft/figma-console-mcp"
+    },
+    "rea": {
+      "command": "@@HOME@@/AppData/Local/REA/runtime/node-v24.22.1-win-x64/node.exe",
+      "args": [
+        "@@HOME@@/AppData/Roaming/npm/node_modules/rea-agents/scripts/rea.mjs",
+        "mcp"
+      ],
+      "env": {
+        "GHIDRA_INSTALL_DIR": "@@HOME@@/AppData/Local/REA/engines/ghidra_12.1.4_PUBLIC",
+        "JAVA_HOME": "C:/Program Files/Eclipse Adoptium/jdk-21.0.12.101-hotspot",
+        "REA_ANALYSIS_PROVIDER": "ghidra"
+      },
+      "install": "https://github.com/morluto/rea"
+    },
+    "iconmcp": {
+      "url": "https://iconmcp.com/mcp",
+      "install": "https://iconmcp.com"
+    }
+  },
+  "external": {
+    "caveman": {
+      "license": "Apache-2.0",
+      "source": "https://github.com/JuliusBrussee/caveman",
+      "plugins": {
+        "claude": [
+          "claude plugin marketplace add JuliusBrussee/caveman",
+          "claude plugin install caveman@caveman"
+        ]
+      },
+      "skills_repo": "JuliusBrussee/caveman"
+    },
+    "ponytail": {
+      "license": "MIT",
+      "source": "https://github.com/DietrichGebert/ponytail",
+      "plugins": {
+        "claude": [
+          "claude plugin marketplace add DietrichGebert/ponytail",
+          "claude plugin install ponytail@ponytail"
+        ],
+        "codex": [
+          "codex plugin marketplace add DietrichGebert/ponytail",
+          "codex plugin add ponytail@ponytail"
+        ]
+      },
+      "skills_repo": "DietrichGebert/ponytail"
+    },
+    "impeccable": {
+      "license": "Apache-2.0",
+      "source": "https://github.com/pbakaus/impeccable",
+      "installer": {
+        "command": "npx -y impeccable install --scope={scope} --providers={providers}",
+        "providers": {
+          "claude": "claude",
+          "codex": "codex",
+          "cursor": "cursor"
+        }
+      },
+      "skills_repo": "pbakaus/impeccable"
+    }
+  }
+}
