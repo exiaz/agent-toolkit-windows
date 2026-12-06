@@ -40,7 +40,7 @@ The project gets real copies (no links), ready to commit:
 | What | Files in the project |
 |---|---|
 | Skills | `.agents/skills/<name>` (Codex, Antigravity, Gemini CLI, Cursor, Copilot, OpenCode) and `.claude/skills/<name>` (Claude Code) |
-| MCP servers | `.mcp.json` (Claude Code), `.codex/config.toml` (Codex, trusted projects only), `.agents/mcp_config.json` (Antigravity) |
+| MCP servers | `.mcp.json` (Claude Code), `.codex/config.toml` (Codex, trusted projects only), `.agents/mcp_config.json` (Antigravity), `.gemini/settings.json` (Gemini CLI) |
 
 Hooks and user settings are never changed in project mode.
 
@@ -49,10 +49,11 @@ Hooks and user settings are never changed in project mode.
 | Agent | Skills | MCP config | Hooks |
 |---|---|---|---|
 | Codex | `~/.agents/skills` (read natively) | `~/.codex/config.toml` | `~/.codex/hooks.json` |
-| Gemini CLI | `~/.agents/skills` (read natively) | — | — |
+| Gemini CLI | `~/.agents/skills` (read natively) | `~/.gemini/settings.json` | — |
 | Claude Code | junction in `~/.claude/skills` | `~/.claude.json` | `~/.claude/settings.json` |
 | Antigravity | junction in `~/.gemini/config/skills` | `~/.gemini/config/mcp_config.json` | — |
-| Cursor / Copilot / OpenCode | junction in `~/.cursor/skills`, `~/.copilot/skills`, `~/.config/opencode/skills` | — | — |
+| Copilot | junction in `~/.copilot/skills` | `~/.copilot/mcp-config.json` | — |
+| Cursor / OpenCode | junction in `~/.cursor/skills`, `~/.config/opencode/skills` | — | — |
 
 Each skill has one copy in `~/.agents/skills`; the other agents get a directory junction to it (junctions need no admin rights or Developer Mode). A real folder that already exists is left alone and reported.
 
@@ -61,13 +62,16 @@ Each skill has one copy in `~/.agents/skills`; the other agents get a directory 
 | Kind | Items |
 |---|---|
 | Skills (bundled) | animate, animation-performance, animation-vocabulary, find-animation-opportunities, improve-animations, remove-animations, review-animations, emil-design-eng, mobile-native, design-taste-frontend, hallmark, find-skills, codebase-memory, reverse-engineer-anything, modern-ui-ux, semantic-compressor, humanizer |
-| From their official installers | caveman, ponytail (Claude/Codex plugins with hooks; `npx skills` for the other agents), impeccable (`npx impeccable install`, includes its design hook and agents) |
-| MCP servers | codebase-memory-mcp, figma-console, rea, iconmcp |
+| From their official installers | caveman, ponytail (Claude/Codex plugins with hooks; `npx skills` for the other agents), impeccable (`npx impeccable install`, includes its design hook and agents), graphify (`uv tool install graphifyy`), obsidian-second-brain (Claude plugin), agent-reach (guided install, printed as a note) |
+| Claude Code plugins | codex (openai/codex-plugin-cc), andrej-karpathy-skills; marketplaces remotion, codebase-memory, lemolab |
+| MCP servers | codebase-memory-mcp, figma-console, rea, iconmcp, github-mcp-server, capcut_draft, capcut_local, filmcraft, shared-conversation-history |
 | Hooks | Codebase Memory context hooks for Claude Code and Codex |
 
 `python install.py --list` shows the catalog and the agents detected on this PC. The full list with sources and licenses is in [toolkit.json](toolkit.json) and [CREDITS.md](CREDITS.md).
 
 An MCP server whose program is not installed is skipped with a note that links to its install page. Run the installer again after you install it.
+
+Account connectors (Gmail, Drive, Canva, Adobe, ...), app-synced plugins and Antigravity plugins cannot be installed from files. [CONNECTORS.md](CONNECTORS.md) lists them as a checklist, with the secrets to set as environment variables.
 
 ## Options
 
@@ -77,7 +81,7 @@ An MCP server whose program is not installed is skipped with a note that links t
 | `--project PATH` | Install into a project instead of user scope |
 | `--skills a,b` / `--mcp x,y` | Select items (`all` or `none` also work). Global default: all. Project default: none |
 | `--update` | Replace toolkit files that differ from the catalog. Without it, a changed file stops the install |
-| `--external` | Run the official install commands for caveman, ponytail and impeccable. Without it, they are printed |
+| `--external` | Run the official install commands (caveman, ponytail, impeccable, graphify, Claude/Codex plugins). Without it, they are printed |
 | `--list` | Show catalog items and detected agents |
 
 `Install.ps1` passes the same options to `install.py`.

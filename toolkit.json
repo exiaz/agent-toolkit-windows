@@ -111,6 +111,51 @@
     "iconmcp": {
       "url": "https://iconmcp.com/mcp",
       "install": "https://iconmcp.com"
+    },
+    "github-mcp-server": {
+      "command": "@@HOME@@/AppData/Local/Programs/github-mcp-server/github-mcp-server.exe",
+      "args": [
+        "stdio"
+      ],
+      "secrets": [
+        "GITHUB_PERSONAL_ACCESS_TOKEN"
+      ],
+      "install": "https://github.com/github/github-mcp-server/releases"
+    },
+    "capcut_draft": {
+      "command": "@@HOME@@/.local/share/capcut-local-mcp/repo/packages/capcut-mcp/.venv/Scripts/python.exe",
+      "args": [
+        "-m",
+        "ccmcp.server"
+      ],
+      "env": {
+        "PYTHONUTF8": "1"
+      },
+      "install": "https://github.com/nguyenph88/Media-Editor-MCP (clone to ~/.local/share/capcut-local-mcp/repo)"
+    },
+    "capcut_local": {
+      "command": "node",
+      "args": [
+        "@@HOME@@/.codex/mcp/capcut-mcp/src/server.js"
+      ],
+      "install": "https://github.com/JmsLdrn/capcut-mcp (clone to ~/.codex/mcp/capcut-mcp)"
+    },
+    "filmcraft": {
+      "command": "C:/WINDOWS/System32/WindowsPowerShell/v1.0/powershell.exe",
+      "args": [
+        "-NoLogo",
+        "-NoProfile",
+        "-File",
+        "@@HOME@@/AppData/Local/ArtCraft/FilmCraft/MCP/bridge.ps1"
+      ],
+      "install": "ArtCraft FilmCraft desktop app (installs MCP/bridge.ps1)"
+    },
+    "shared-conversation-history": {
+      "command": "node",
+      "args": [
+        "@@HOME@@/.agents/skills/shared-conversation-history/scripts/mcp.mjs"
+      ],
+      "install": "https://github.com/exiaz/agent-collab (install.mjs --skills)"
     }
   },
   "external": {
@@ -144,7 +189,7 @@
       "license": "Apache-2.0",
       "source": "https://github.com/pbakaus/impeccable",
       "installer": {
-        "command": "npx -y impeccable install --scope={scope} --providers={providers}",
+        "command": "npx -y impeccable install -y --scope={scope} --providers={providers}",
         "providers": {
           "claude": "claude",
           "codex": "codex",
@@ -152,6 +197,60 @@
         }
       },
       "skills_repo": "pbakaus/impeccable"
+    },
+    "graphify": {
+      "license": "Apache-2.0",
+      "source": "https://github.com/safishamsi/graphify",
+      "commands": [
+        "uv tool install graphifyy",
+        "graphify install",
+        "graphify install --platform codex"
+      ]
+    },
+    "agent-reach": {
+      "license": "MIT",
+      "source": "https://github.com/Panniantong/Agent-Reach",
+      "manual": "https://raw.githubusercontent.com/Panniantong/Agent-Reach/main/docs/install.md (ask an agent to follow it; do not use the PyPI package of the same name)"
+    },
+    "obsidian-second-brain": {
+      "license": "MIT",
+      "source": "https://github.com/eugeniughelbur/obsidian-second-brain",
+      "plugins": {
+        "claude": [
+          "claude plugin marketplace add eugeniughelbur/obsidian-second-brain",
+          "claude plugin install obsidian-second-brain@obsidian-second-brain"
+        ]
+      }
+    },
+    "codex-plugin-cc": {
+      "license": "Apache-2.0",
+      "source": "https://github.com/openai/codex-plugin-cc",
+      "plugins": {
+        "claude": [
+          "claude plugin marketplace add openai/codex-plugin-cc",
+          "claude plugin install codex@openai-codex"
+        ]
+      }
+    },
+    "andrej-karpathy-skills": {
+      "license": "MIT",
+      "source": "https://github.com/forrestchang/andrej-karpathy-skills",
+      "plugins": {
+        "claude": [
+          "claude plugin marketplace add forrestchang/andrej-karpathy-skills",
+          "claude plugin install andrej-karpathy-skills@karpathy-skills"
+        ]
+      }
+    },
+    "claude-marketplaces": {
+      "source": "Marketplaces kept available in Claude Code (no plugin installed from them)",
+      "plugins": {
+        "claude": [
+          "claude plugin marketplace add remotion-dev/claude-code-plugin",
+          "claude plugin marketplace add DeusData/codebase-memory-mcp",
+          "claude plugin marketplace add lemomo-ai/lemo-opuscar"
+        ]
+      }
     }
   }
 }

@@ -21,6 +21,12 @@ Agent Toolkit for Windows dikurasi di [exiaz/agent-toolkit-windows](https://gith
 | Caveman | [JuliusBrussee/caveman](https://github.com/JuliusBrussee/caveman) | Apache-2.0 |
 | Ponytail | [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) | MIT |
 | Impeccable | [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | Apache-2.0 |
+| Graphify | [safishamsi/graphify](https://github.com/safishamsi/graphify) | Apache-2.0 |
+| Agent Reach | [Panniantong/Agent-Reach](https://github.com/Panniantong/Agent-Reach) | MIT |
+| Obsidian Second Brain | [eugeniughelbur/obsidian-second-brain](https://github.com/eugeniughelbur/obsidian-second-brain) | MIT |
+| Codex plugin for Claude Code | [openai/codex-plugin-cc](https://github.com/openai/codex-plugin-cc) | Apache-2.0 |
+| GitHub MCP Server | [github/github-mcp-server](https://github.com/github/github-mcp-server) | MIT |
+| CapCut MCP | [nguyenph88/Media-Editor-MCP](https://github.com/nguyenph88/Media-Editor-MCP), [JmsLdrn/capcut-mcp](https://github.com/JmsLdrn/capcut-mcp) | Ikuti ketentuan upstream |
 | Skill inti (`karpathy-guidelines`, `asd-ste100`, `awesome-design-md`, `shared-conversation-history`) | [exiaz/agent-collab](https://github.com/exiaz/agent-collab) | Lihat `THIRD_PARTY_NOTICES.md` di repo tersebut |
 
 Skills kustom (`modern-ui-ux`, `semantic-compressor`) merupakan bagian dari lingkungan kerja yang dikurasi untuk toolkit ini. Referensi yang dikutip di dalamnya tetap menjadi atribusi sumber masing-masing. Penyesuaian path dan pengemasan tidak mengubah kepemilikan karya asal.

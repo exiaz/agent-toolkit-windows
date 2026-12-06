@@ -41,8 +41,10 @@ SKILL_LINKS = {
 # Agent id used by the `skills` CLI (vercel-labs/skills).
 SKILLS_CLI_ID = {'claude': 'claude-code'}
 MCP_FILES = {
-    'global': {'claude': '.claude.json', 'codex': '.codex/config.toml', 'antigravity': '.gemini/config/mcp_config.json'},
-    'project': {'claude': '.mcp.json', 'codex': '.codex/config.toml', 'antigravity': '.agents/mcp_config.json'},
+    'global': {'claude': '.claude.json', 'codex': '.codex/config.toml', 'antigravity': '.gemini/config/mcp_config.json',
+               'gemini-cli': '.gemini/settings.json', 'github-copilot': '.copilot/mcp-config.json'},
+    'project': {'claude': '.mcp.json', 'codex': '.codex/config.toml', 'antigravity': '.agents/mcp_config.json',
+                'gemini-cli': '.gemini/settings.json'},
 }
 
 
@@ -163,12 +165,15 @@ def mcp_entry(agent, server):
     """Translate one catalog server into the agent's own config shape."""
     if 'url' in server:
         return {'claude': {'type': 'http', 'url': server['url']}, 'codex': {'url': server['url']},
-                'antigravity': {'serverUrl': server['url']}}[agent]
+                'antigravity': {'serverUrl': server['url']}, 'gemini-cli': {'httpUrl': server['url']},
+                'github-copilot': {'type': 'http', 'url': server['url'], 'tools': ['*']}}[agent]
     command = server['command']
     if agent != 'claude' and os.name == 'nt' and command == 'npx':
-        command = 'npx.cmd'  # Codex and Antigravity start the process without a shell.
-    entry = {'type': 'stdio'} if agent == 'claude' else {}
+        command = 'npx.cmd'  # These agents start the process without a shell.
+    entry = {'claude': {'type': 'stdio'}, 'github-copilot': {'type': 'local'}}.get(agent, {})
     entry.update(command=command, args=server.get('args', []))
+    if agent == 'github-copilot':
+        entry['tools'] = ['*']
     if server.get('env'):
         entry['env'] = server['env']
     if agent == 'codex' and server.get('secrets'):
@@ -306,11 +311,19 @@ def plan_external(plan, toolkit, agents, scope):
                 plan.commands.append(installer['command'].format(scope=scope, providers=','.join(providers)))
                 left = [a for a in left if a not in installer['providers']]
         if scope == 'global':
+            plan.commands += tool.get('commands', [])
+            if tool.get('manual'):
+                plan.notes.append(f'{name}: install by hand from {tool["manual"]}')
             for agent, commands in tool.get('plugins', {}).items():
-                if agent in left and clis.get(agent):
+                if agent not in agents:
+                    continue
+                if clis.get(agent):
                     plan.commands += commands
+                else:
+                    plan.notes.append(f'{name}: {agent} CLI not on PATH; in the app run: ' + ' ; '.join('/' + c.split(' ', 1)[1] for c in commands))
+                if agent in left:
                     left.remove(agent)
-        if left:
+        if left and tool.get('skills_repo'):
             targets = ' '.join(f'-a {SKILLS_CLI_ID.get(a, a)}' for a in left)
             plan.commands.append(f'npx -y skills add {tool["skills_repo"]} {"-g " if scope == "global" else ""}-y --copy {targets}')
 
@@ -400,7 +413,7 @@ def main():
     parser.add_argument('--skills', help='comma list, "all" or "none" (global default: all; project default: none)')
     parser.add_argument('--mcp', help='comma list, "all" or "none" (global default: all; project default: none)')
     parser.add_argument('--update', action='store_true', help='replace toolkit files that differ (backed up first)')
-    parser.add_argument('--external', action='store_true', help='also run the install commands for caveman, ponytail and impeccable')
+    parser.add_argument('--external', action='store_true', help='also run the official installers and plugin commands (see CONNECTORS.md)')
     parser.add_argument('--list', action='store_true', help='list catalog items and detected agents')
     args = parser.parse_args()
     if os.name != 'nt':
@@ -430,7 +443,7 @@ def main():
         'links': [f'{k} -> {v}' for k, v in plan.links.items()],
         'conflicts (rerun with --update to replace)': plan.conflicts,
         'commands': plan.commands,
-        'notes': plan.notes,
+        'notes': list(dict.fromkeys(plan.notes)),
     }
     if args.dry_run:
         print(json.dumps({'status': 'DRY RUN', **report}, ensure_ascii=False, indent=2))
@@ -447,8 +460,8 @@ def main():
             if subprocess.run(command, shell=True, cwd=project or home, env=env).returncode != 0:
                 failed.append(command)
     print(json.dumps({'status': 'INSTALLED', 'backup': str(backup) if backup else None, 'failed commands': failed,
-                      **({} if args.external else {'run these for caveman/ponytail/impeccable (or rerun with --external)': plan.commands}),
-                      'notes': plan.notes}, ensure_ascii=False, indent=2))
+                      **({} if args.external else {'run these commands (or rerun with --external)': plan.commands}),
+                      'notes': list(dict.fromkeys(plan.notes))}, ensure_ascii=False, indent=2))
 
 
 if __name__ == '__main__':

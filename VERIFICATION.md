@@ -4,13 +4,14 @@ Pemeriksaan pada 6 Desember 2026 untuk format katalog 2 (folder `catalog/` + `to
 
 | Pemeriksaan | Hasil |
 |---|---|
-| Suite installer (`test_install.py`) | PASSED: 12/12 tes |
+| Suite installer (`test_install.py`) | PASSED: 14/14 tes |
 | Template path home (`/`, `\`, `\`) bolak-balik tepat | PASSED |
 | Pemindaian secret dan path pribadi pada seluruh `catalog/` | PASSED |
 | Instalasi global: skill + junction per agent, idempoten | PASSED (home sementara) |
 | Konflik file berubah ditolak tanpa `--update` | PASSED |
 | MCP: format Claude/Codex/Antigravity, tidak menduplikasi server dengan nama lain | PASSED |
 | Hooks digabung tanpa duplikasi; pengaturan pengguna dipertahankan | PASSED |
+| MCP Gemini CLI (`httpUrl`) dan Copilot (`tools`); plugin via CLI atau catatan `/plugin` | PASSED |
 | Mode `--project`: salinan nyata, `.mcp.json`, `.codex/config.toml`, `.agents/mcp_config.json` | PASSED |
 | Dry run global pada PC pemelihara | PASSED: tanpa konflik |
 

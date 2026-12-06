@@ -11,7 +11,12 @@ import sync
 def fake_home(root, agents=('claude', 'codex', 'antigravity')):
     home = Path(root) / 'Some User'
     for agent in agents:
-        (home / install.AGENTS[agent]).mkdir(parents=True, exist_ok=True)
+        marker = home / install.AGENTS[agent]
+        if marker.suffix:
+            marker.parent.mkdir(parents=True, exist_ok=True)
+            marker.write_text('{}', 'utf-8')
+        else:
+            marker.mkdir(parents=True, exist_ok=True)
     return home
 
 
@@ -80,6 +85,33 @@ class GlobalInstallTest(unittest.TestCase):
             self.assertTrue(codex_text.startswith('model = "x"'))
             self.assertEqual(codex['mcp_servers']['iconmcp'], {'url': 'https://iconmcp.com/mcp'})
             self.assertEqual(codex['features'], {'memories': True, 'hooks': True})  # hooks feature joins the MCP change
+
+    def test_gemini_cli_and_copilot_formats(self):
+        with tempfile.TemporaryDirectory() as root:
+            home = fake_home(root, agents=('gemini-cli', 'github-copilot'))
+            (home / '.gemini/settings.json').write_text('{"theme": "x"}', 'utf-8')
+            plan = install.build_plan(home, skills=[], mcp=['iconmcp'])
+            gemini = json.loads(plan.files[home / '.gemini/settings.json'])
+            self.assertEqual(gemini, {'theme': 'x', 'mcpServers': {'iconmcp': {'httpUrl': 'https://iconmcp.com/mcp'}}})
+            copilot = json.loads(plan.files[home / '.copilot/mcp-config.json'])['mcpServers']['iconmcp']
+            self.assertEqual(copilot, {'type': 'http', 'url': 'https://iconmcp.com/mcp', 'tools': ['*']})
+
+    def test_plugins_use_cli_or_fall_back_to_a_note(self):
+        with tempfile.TemporaryDirectory() as root:
+            home = fake_home(root, agents=('claude',))
+            original = install.shutil.which
+            try:
+                install.shutil.which = lambda name: None
+                plan = install.build_plan(home, skills=['obsidian-second-brain', 'graphify', 'agent-reach'], mcp=[])
+                self.assertIn('uv tool install graphifyy', plan.commands)
+                self.assertFalse(any('obsidian' in c for c in plan.commands))
+                self.assertTrue(any('/plugin install obsidian-second-brain@obsidian-second-brain' in n for n in plan.notes))
+                self.assertTrue(any(n.startswith('agent-reach: install by hand') for n in plan.notes))
+                install.shutil.which = lambda name: 'C:/x/' + name
+                plan = install.build_plan(home, skills=['obsidian-second-brain'], mcp=[])
+                self.assertEqual(plan.commands, ['claude plugin marketplace add eugeniughelbur/obsidian-second-brain', 'claude plugin install obsidian-second-brain@obsidian-second-brain'])
+            finally:
+                install.shutil.which = original
 
     def test_missing_server_is_a_note(self):
         with tempfile.TemporaryDirectory() as root:

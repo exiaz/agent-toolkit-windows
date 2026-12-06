@@ -36,9 +36,15 @@ Skills kustom seperti `modern-ui-ux`, `semantic-compressor`, dan `humanizer` ter
 | REA | Inspeksi dan analisis aplikasi, binary, serta perilaku runtime | [morluto/rea](https://github.com/morluto/rea) |
 | Figma Console MCP | Menghubungkan agent dengan Figma | [southleft/figma-console-mcp](https://github.com/southleft/figma-console-mcp) |
 | IconMCP | Pencarian dan pengambilan ikon SVG | [iconmcp.com](https://iconmcp.com) |
+| GitHub MCP Server | Repo, issue, dan PR GitHub | [github/github-mcp-server](https://github.com/github/github-mcp-server) |
+| CapCut MCP | Membuat dan mengedit draft CapCut | [Media-Editor-MCP](https://github.com/nguyenph88/Media-Editor-MCP), [capcut-mcp](https://github.com/JmsLdrn/capcut-mcp) |
+| FilmCraft MCP | Jembatan MCP dari aplikasi ArtCraft FilmCraft | Dipasang oleh aplikasinya |
+| Graphify | Graf pengetahuan dari folder kode/dokumen | [safishamsi/graphify](https://github.com/safishamsi/graphify) |
+| Agent Reach | Membaca konten berbagai platform | [Panniantong/Agent-Reach](https://github.com/Panniantong/Agent-Reach) |
+| Obsidian Second Brain | Mengelola vault Obsidian | [eugeniughelbur/obsidian-second-brain](https://github.com/eugeniughelbur/obsidian-second-brain) |
 | Codex plugin for Claude Code | Integrasi Codex melalui plugin Claude Code | [openai/codex-plugin-cc](https://github.com/openai/codex-plugin-cc) |
 
-Plugin dan connector penyedia dipasang lewat pengelolaan plugin native. Layanan yang dipakai mencakup seperti Google, GitHub, Figma, Adobe, Canva, Spotify, dan tools dokumen/visual lainnya. Hak akses mengikuti akun serta izin pengguna.
+Plugin dan connector penyedia dipasang lewat pengelolaan plugin native. Layanan yang dipakai mencakup seperti Google, GitHub, Figma, Adobe, Canva, Spotify, dan tools dokumen/visual lainnya. Hak akses mengikuti akun serta izin pengguna. Daftar lengkapnya ada di [CONNECTORS.md](CONNECTORS.md).
 
 - **Claude Code:** gunakan `claude plugin marketplace add OWNER/REPO`, lalu `claude plugin install NAME@MARKETPLACE --scope user`. [Dokumentasi resmi](https://code.claude.com/docs/en/discover-plugins).
 - **Codex:** gunakan pengelolaan Plugins aplikasi, atau perintah `codex plugin marketplace add` dan `codex plugin add NAME@MARKETPLACE` yang tersedia pada CLI. [Dokumentasi plugin](https://developers.openai.com/plugins/build/plugins).
